@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Finds Wali Didi — Instagram</title>
 <style>
-  body { margin:0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(160deg,#ff5f9e,#8b3dff); color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; }
-  .card { padding: 32px 22px; max-width: 420px; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(160deg,#ff5f9e,#8b3dff); color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; }
+  .card { padding: 32px 22px; max-width: 430px; width: 100%; }
   h1 { font-size: 30px; margin: 0 0 8px; }
-  p { font-size: 16px; opacity: .95; margin: 6px 0 22px; }
-  a.btn { display:block; background:#fff; color:#c2187a; font-weight:bold; font-size:20px; padding:18px 28px; border-radius:999px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25); margin: 0 10px; animation: pulse 1.6s infinite; }
-  @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.045)} 100%{transform:scale(1)} }
+  p { font-size: 16px; opacity: .95; margin: 6px 0 24px; line-height: 1.45; }
+  a.btn { display:block; width:100%; background:#1877F2; color:#fff; font-weight:bold; font-size:21px; padding:19px 20px; border-radius:10px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.3); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.03)} 100%{transform:scale(1)} }
   .small { margin-top:20px; font-size:13px; opacity:.85; }
   .small a { color:#fff; text-decoration:underline; }
 </style>
@@ -18,9 +19,9 @@
 <body>
 <div class="card">
   <h1>🛍️ Finds Wali Didi</h1>
-  <p>Roz ke Viral Meesho Finds ke liye<br>neeche wale button par tap karo —<br>Instagram <b>app</b> me khulega 👇</p>
-  <a class="btn" id="openApp" href="#">📸 Instagram App me Kholo</a>
-  <div class="small">Phone me Instagram app nahi hai? <a href="https://www.instagram.com/finds.wali.didi">Browser me dekho</a></div>
+  <p>Roz ke Viral Meesho Finds ke liye<br>neeche wale button par tap karo —<br>Instagram <b>app</b> me khulega 👇<br><span style="font-size:13px; opacity:.85">(Screen par kahin bhi tap karne se bhi app khulega)</span></p>
+  <a class="btn" id="openApp" href="#">📸 Instagram Kholo</a>
+  <div class="small">Phone me Instagram app nahi hai? <a id="webLink" href="https://www.instagram.com/finds.wali.didi">Browser me dekho</a></div>
 </div>
 <script>
   var username = "finds.wali.didi";
@@ -38,7 +39,6 @@
   function tryOpen() {
     if (appOpened) return;
     if (isAndroid) {
-      // Pehle direct app scheme, phir intent — jo chal jaye
       window.location.href = schemeUrl;
       setTimeout(function(){ if (!appOpened) window.location.href = intentUrl; }, 900);
     } else if (isIOS) {
@@ -48,6 +48,13 @@
       window.location.href = webUrl;
     }
   }
+  // Poori screen hi button hai — kahin bhi tap = app kholo (web fallback wale chhote link ko chhod kar)
+  document.body.addEventListener("click", function(e){
+    if (e.target && e.target.id === "webLink") return;
+    e.preventDefault();
+    appOpened = false;
+    tryOpen();
+  });
   window.addEventListener("load", function(){ setTimeout(tryOpen, 400); });
 </script>
 </body>
